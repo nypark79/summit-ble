@@ -5,18 +5,19 @@
 :root{--bg:#07111d;--c:#102338;--i:#091a2a;--l:#24445e;--a:#41d9ff;--g:#45e19f;--r:#ff6270;--m:#9fb3c7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef7ff;font-family:Arial,sans-serif}main{max-width:680px;margin:auto;padding:14px}.card{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:16px;margin:12px 0}.title{font-size:22px;font-weight:800;color:var(--a)}.sub,.label,.foot{color:var(--m);font-size:12px}.temp{font-size:48px;text-align:center;color:var(--a);font-weight:800;margin:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item{background:var(--i);padding:11px;border-radius:11px}.value{font-size:17px;font-weight:700;margin-top:4px}.buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}button{padding:13px 5px;border:1px solid var(--l);border-radius:11px;background:#132e46;color:white;font-weight:700;min-height:48px;touch-action:none;user-select:none;-webkit-user-select:none}button:active{background:#1e6685}button:disabled{opacity:.4}.stop{background:#762936}.go{background:#1b6b45}input[type=range]{width:100%}.foot{text-align:center;padding:8px}.modal{display:none;position:fixed;inset:0;background:#02080dcc;z-index:9;overflow:auto;padding:12px}.modal.open{display:block}.report{max-width:680px;margin:10px auto}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.chart{width:100%;height:230px;background:var(--i);border-radius:12px;margin-top:10px}.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #173047}.wide{grid-column:span 3}.half{grid-column:span 2}#log{font-family:monospace;font-size:11px;color:var(--m);max-height:90px;overflow:auto;white-space:pre-wrap}
 .rwrap{position:relative}.rmap{display:none;width:100%;height:320px;border-radius:12px;margin-top:10px;background:var(--i)}.rmap.on{display:block}.chart.off{display:none}.mtg{position:absolute;top:18px;right:8px;z-index:900;min-height:34px;padding:6px 10px;font-size:12px;background:#132e46ee;display:none}.mk{background:none;border:none}.me{width:16px;height:16px;border-radius:50%;background:#2f8cff;border:3px solid #fff;box-shadow:0 0 0 6px #2f8cff55}.leaflet-container{font-family:Arial,sans-serif}.leaflet-popup-content{color:#07111d;font-size:13px;font-weight:700}
 </style></head><body><main>
-<div class=card><div class=title>SUMMIT SMART CONTROLLER NY</div><div class=sub>BLE CONTROL · V3.3.3 · MAP R2 · 블루투스 제어 (휴대폰 인터넷 정상 사용)</div>
+<div class=card><div class=title>SUMMIT SMART CONTROLLER NY</div><div class=sub>BLE CONTROL · V3.3.3 · MAP R3 (펌웨어 PATCH R3) · 블루투스 제어 (휴대폰 인터넷 정상 사용)</div>
 <div class=buttons><button id=cbtn class="wide go" onclick="connect()">BLUETOOTH 연결</button></div><div id=conn class=label style="margin-top:8px">미연결 · iPhone은 Bluefy 앱에서 열어 주세요</div></div>
 <div class=card><div class=label>MOTOR TEMPERATURE</div><div id=temp class=temp>--</div><div class=grid><div class=item><div class=label>RAW</div><div id=raw class=value>--</div></div><div class=item><div class=label>OFFSET</div><div id=off class=value>--</div></div><div class=item><div class=label>RX CH2</div><div id=rx class=value>--</div></div><div class=item><div class=label>REPORT</div><div id=rps class=value>--</div></div><div class=item><div class=label>GPS SPEED</div><div id=gsp class=value>--</div></div><div class=item><div class=label>GPS</div><div id=gst class=value>--</div></div></div><div class=label style="margin-top:8px">POSITION · <span id=gpos>--</span></div><div class=buttons><button id=gmap class=half onclick="openMap()" disabled>지도에서 보기</button><button id=gcp onclick="copyPos()" disabled>좌표 복사</button></div></div>
 <div class=card><div class=label>VEHICLE LIGHT · <span id=lm>--</span></div><div class=buttons><button onclick="cmd('OFF')">OFF</button><button onclick="cmd('1')">RUN</button><button onclick="cmd('2')">BOUNCE</button><button onclick="cmd('3')">SCANNER</button><button onclick="cmd('4')">SEARCH</button><button onclick="cmd('5')">RAINBOW</button><button onclick="cmd('6')">POLICE</button><button onclick="cmd('L')">LEFT</button><button onclick="cmd('R')">RIGHT</button><button onclick="cmd('H')">HAZARD</button><button onclick="cmd('C')">CLEAR</button><button onclick="cmd('ON')">ON</button></div><p class=label>BRIGHTNESS <span id=bv>50</span>%</p><input id=br type=range min=10 max=90 step=10 value=50 oninput="bv.textContent=this.value;drag=Date.now()" onchange="cmd('B'+this.value)"></div>
 <div class=card><div class=label>CABIN LIGHT · <span id=cs>--</span></div><div class=buttons><button onclick="cmd('I0')">OFF</button><button onclick="cmd('I1')">ON</button><button onclick="cmd('IC1')">CHAMPAGNE</button><button onclick="cmd('IC2')">MOON</button><button onclick="cmd('IC3')">MINT</button></div><p class=label>CABIN BRIGHTNESS <span id=cbv>50</span>%</p><input id=cb type=range min=10 max=90 step=5 value=50 oninput="cbv.textContent=this.value;drag=Date.now()" onchange="cmd('IB'+this.value)"></div>
+<div class=card><div class=label>LED BAR (RELAY) · <span id=ax>--</span></div><div class=buttons><button onclick="cmd('AUX0')">OFF</button><button onclick="cmd('AUX1')">ON</button><button onclick="cmd('AUXT')">TOGGLE</button></div></div>
 <div class=card><div class=label>COOLING FAN</div><div id=fan class=value>--</div><div class=buttons><button onclick="cmd('FA')">AUTO FAN</button><button onclick="cmd('F1')">FAN ON</button><button onclick="cmd('F0')">FAN OFF</button><button onclick="tempSet(-1)">SET -</button><button onclick="cmd('TDEFAULT')">45/35 DEFAULT</button><button onclick="tempSet(1)">SET +</button></div></div>
-<details class=card><summary>ADVANCED SETTINGS</summary><div class=buttons><button onclick="offset(-.5)">OFFSET -</button><button onclick="cmd('OFFSETRST')">OFFSET 0</button><button onclick="offset(.5)">OFFSET +</button><button onclick="setAdv('TSET')">SET INDIVIDUAL</button><button onclick="setAdv('TRESET')">RESET INDIVIDUAL</button><button onclick="cmd('RXREV')">RX REVERSE</button><button class=wide onclick="openReport()">DRIVING REPORT</button><button class=stop onclick="if(confirm('차량 Wi-Fi(Summit-Web-NY)를 끕니다. 다시 켜려면 이 화면의 WI-FI ON을 누르세요.'))cmd('WIFI0')">WI-FI OFF</button><button onclick="cmd('WIFI1')">WI-FI ON</button><button onclick="cmd('GPS')">GPS INFO</button></div><div id=log></div></details>
+<details class=card><summary>ADVANCED SETTINGS</summary><div class=buttons><button onclick="offset(-.5)">OFFSET -</button><button onclick="cmd('OFFSETRST')">OFFSET 0</button><button onclick="offset(.5)">OFFSET +</button><button onclick="setAdv('TSET')">SET INDIVIDUAL</button><button onclick="setAdv('TRESET')">RESET INDIVIDUAL</button><button onclick="cmd('RXREV')">RX REVERSE</button><button onclick="cmd('AUTOREC1')">AUTO REC ON</button><button onclick="cmd('AUTOREC0')">AUTO REC OFF</button><button id=arst disabled>--</button><button class=wide onclick="openReport()">DRIVING REPORT</button><button class=stop onclick="if(confirm('차량 Wi-Fi(Summit-Web-NY)를 끕니다. 다시 켜려면 이 화면의 WI-FI ON을 누르세요.'))cmd('WIFI0')">WI-FI OFF</button><button onclick="cmd('WIFI1')">WI-FI ON</button><button onclick="cmd('GPS')">GPS INFO</button><button class=half onclick="cmd('GPSTIME')">GPS TIME</button></div><div id=log></div></details>
 <div class=card><div class=label>WINCH · 누르는 동안만 동작</div><div id=winch class=value>--</div><div class=buttons><button id=wout>풀기</button><button class=stop onclick="cmd('WS')">STOP</button><button id=win>감기</button></div></div>
 <div id=foot class=foot>Android Chrome 또는 iPhone Bluefy 앱에서 사용</div>
 </main>
-<div id=modal class=modal><div class="card report"><div class=title>DRIVING REPORT</div><div class=sub>온도 · 속도 · 경로 기록 · 온도 10초 / 경로 5초 · 최대 120분 · 저장은 SAVE / STOP 시에만 · <b id=rst>--</b></div><div class=stats><div class=item><div class=label>START</div><div id=rs class=value>--</div></div><div class=item><div class=label>CURRENT / END</div><div id=rc class=value>--</div></div><div class=item><div class=label>MAX</div><div id=rm class=value>--</div></div><div class=item><div class=label>TIME TO MAX</div><div id=rtm class=value>--</div></div></div><canvas id=chart class=chart></canvas><div class=item><div class=row><span>RISE</span><b id=rise>--</b></div><div class=row><span>FIRST FAN ON</span><b id=rfon>--</b></div><div class=row><span>END</span><b id=rend>--</b></div><div class=row><span>ELAPSED</span><b id=rel>--</b></div><div class=row><span>MAX SPEED</span><b id=rspd>--</b></div><div class=row><span>DISTANCE</span><b id=rdist>--</b></div></div>
-<div class=label style="margin-top:10px">ROUTE · <span id=trn>--</span> · ● 시작(녹) ■ 종료(적) ▲ 최고속도(황) ◆ 최고온도(주황) ● 현재(청) · <span id=mapst>지도 불러오는 중...</span></div><div class=rwrap><div id=rmap class=rmap></div><canvas id=route class=chart></canvas><button id=mtg class=mtg onclick="toggleMap()">그래픽 보기</button></div><div class=buttons><button class=half onclick="loadRoute()">경로 불러오기 (블루투스)</button><button id=kbtn onclick="saveKml()" disabled>KML 저장</button></div>
+<div id=modal class=modal><div class="card report"><div class=title>DRIVING REPORT</div><div class=sub>온도 · 속도 · 경로 기록 · 온도 10초 / 경로 5초 또는 3m 이동 · 최대 120분 · 저장은 SAVE / STOP 시 (AUTO REC: 3km/h 5초 시작 · 정차 3분 자동 저장) · <b id=rst>--</b></div><div class=stats><div class=item><div class=label>START</div><div id=rs class=value>--</div></div><div class=item><div class=label>CURRENT / END</div><div id=rc class=value>--</div></div><div class=item><div class=label>MAX</div><div id=rm class=value>--</div></div><div class=item><div class=label>TIME TO MAX</div><div id=rtm class=value>--</div></div></div><canvas id=chart class=chart></canvas><div class=item><div class=row><span>RISE</span><b id=rise>--</b></div><div class=row><span>FIRST FAN ON</span><b id=rfon>--</b></div><div class=row><span>END</span><b id=rend>--</b></div><div class=row><span>ELAPSED</span><b id=rel>--</b></div><div class=row><span>MAX SPEED</span><b id=rspd>--</b></div><div class=row><span>DISTANCE</span><b id=rdist>--</b></div><div class=row><span>AVG SPEED (이동 중)</span><b id=ravg>--</b></div><div class=row><span>MOVING / STOPPED</span><b id=rmov>--</b></div><div class=row><span>ALTITUDE MIN~MAX (GPS 참고)</span><b id=ralt>--</b></div><div class=row><span>CLIMB (GPS 참고)</span><b id=rclb>--</b></div></div>
+<div class=label style="margin-top:10px">ROUTE · <span id=trn>--</span> · ● 시작(녹) ■ 종료(적) ▲ 최고속도(황) ◆ 최고온도(주황) ● 현재(청) · <span id=mapst>지도 불러오는 중...</span></div><div class=rwrap><div id=rmap class=rmap></div><canvas id=route class=chart></canvas><button id=mtg class=mtg onclick="toggleMap()">그래픽 보기</button></div><div class=buttons><button class=half onclick="loadRoute()">경로 불러오기 (블루투스)</button><button id=kbtn onclick="saveKml()" disabled>KML 저장</button></div><div class=buttons><button id=gpxb onclick="saveGpx()" disabled>GPX 저장</button><button class=half onclick="loadHist()">최근 주행 5회 (목록)</button></div><div id=hist></div>
 <div class=buttons><button onclick="rpCmd('RSTART')">START</button><button onclick="rpCmd('RSAVE')">SAVE</button><button class=stop onclick="rpCmd('RSTOP')">STOP</button><button onclick="if(confirm('저장된 리포트와 경로를 삭제할까요?'))rpCmd('RRESET')">RESET</button><button style="grid-column:span 2" onclick=closeReport()>CLOSE</button></div></div></div>
 <script>
 const SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e',RXU='6e400002-b5a3-f393-e0a9-e50e24dcca9e',TXU='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
@@ -25,34 +26,36 @@ let dev=null,rxc=null,buf='',dec=new TextDecoder(),enc=new TextEncoder(),queue=[
 let tr={info:null,pts:[],pg:0,next:0,loading:false};
 function log(t){const l=q('log');l.textContent=(t+'\n'+l.textContent).slice(0,1500)}
 async function connect(){
-  if(!navigator.bluetooth){alert('이 브라우저는 블루투스 웹 제어를 지원하지 않습니다.\nAndroid: Chrome / iPhone: Bluefy 앱을 사용하세요.');return}
-  try{
-    dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'Summit'}],optionalServices:[SVC]});
-    dev.addEventListener('gattserverdisconnected',onDisc);
-    q('conn').textContent='연결 중... '+dev.name;
-    const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(SVC);
-    rxc=await svc.getCharacteristic(RXU);const txc=await svc.getCharacteristic(TXU);
-    await txc.startNotifications();
-    txc.addEventListener('characteristicvaluechanged',e=>{buf+=dec.decode(e.target.value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){onLine(buf.slice(0,i));buf=buf.slice(i+1)}});
-    q('conn').textContent='연결됨 · '+dev.name;q('cbtn').textContent='연결됨';
-    clearInterval(poll);poll=setInterval(()=>{if(!tr.loading)send('S')},1000);send('S');
-  }catch(e){q('conn').textContent='연결 실패: '+e.message}
+ if(!navigator.bluetooth){alert('이 브라우저는 블루투스 웹 제어를 지원하지 않습니다.\nAndroid: Chrome / iPhone: Bluefy 앱을 사용하세요.');return}
+ try{
+ dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'Summit'}],optionalServices:[SVC]});
+ dev.addEventListener('gattserverdisconnected',onDisc);
+ q('conn').textContent='연결 중... '+dev.name;
+ const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(SVC);
+ rxc=await svc.getCharacteristic(RXU);const txc=await svc.getCharacteristic(TXU);
+ await txc.startNotifications();
+ txc.addEventListener('characteristicvaluechanged',e=>{buf+=dec.decode(e.target.value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){onLine(buf.slice(0,i));buf=buf.slice(i+1)}});
+ q('conn').textContent='연결됨 · '+dev.name;q('cbtn').textContent='연결됨';
+ clearInterval(poll);poll=setInterval(()=>{if(!tr.loading)send('S')},1000);send('S');
+ }catch(e){q('conn').textContent='연결 실패: '+e.message}
 }
 function onDisc(){rxc=null;queue=[];clearInterval(poll);tr.loading=false;q('conn').textContent='연결 끊김 · 다시 연결하세요';q('cbtn').textContent='BLUETOOTH 다시 연결'}
 function send(c){if(!rxc)return;if(c==='S'&&queue.includes('S'))return;if(queue.length>12)return;queue.push(c);pump()}
 async function pump(){if(busy)return;busy=true;while(queue.length&&rxc){const c=queue.shift();try{await rxc.writeValue(enc.encode(c))}catch(e){}}busy=false}
 function cmd(c){send(c)}
 function onLine(t){t=t.trim();if(!t)return;
-  if(t[0]==='{'){try{const j=JSON.parse(t);if(j.k==='s')upd(j);else if(j.k==='r'){rp=j;renderReport()}else if(j.k==='t')onTrkInfo(j)}catch(e){log(t)}return}
-  if(t.startsWith('D:')){rpData=t.slice(2).split(',').filter(v=>v.length).map(v=>v==='x'?null:Number(v)/10);renderReport();return}
-  if(t.startsWith('P:')){onTrkPage(t);return}
-  log(t)}
+ if(t[0]==='{'){try{const j=JSON.parse(t);if(j.k==='s')upd(j);else if(j.k==='r'){rp=j;renderReport()}else if(j.k==='t')onTrkInfo(j)}catch(e){log(t)}return}
+ if(t.startsWith('D:')){rpData=t.slice(2).split(',').filter(v=>v.length).map(v=>v==='x'?null:Number(v)/10);renderReport();return}
+ if(t.startsWith('P:')){onTrkPage(t);return}
+ if(t.startsWith('H:')){onHist(t.slice(2));return}
+ log(t)}
 function upd(d){st=d;q('temp').textContent=d.tv?fmt(d.t)+'°C':'ERROR';q('raw').textContent=fmt(d.r)+'°C';q('off').textContent=fmt(d.o)+'°C';q('rx').textContent=d.rv?d.rx+'µs '+d.rs:'SIGNAL LOST';q('rps').textContent=d.rp+(d.rp==='IDLE'?'':' · '+ts(d.re)+(d.sv?' · SAVED':' · NOT SAVED'));
-  q('gsp').textContent=d.gf?fmt(d.sp)+' km/h':'--';q('gst').textContent=!d.ga?'NO DATA':(d.gf?'FIX · ':'NO FIX · ')+d.gs+' SAT';
-  q('gpos').textContent=d.gl?(posTxt()+(d.gf?'':' (마지막 위치)')):'위치 없음';q('gmap').disabled=q('gcp').disabled=!d.gl;
-  q('fan').textContent=d.fm+' / '+(d.fr?'RUN':'STOP')+' · '+d.fs+'°/'+d.fx+'°';q('lm').textContent=d.lm;
-  if(Date.now()-drag>2000){q('br').value=d.lb;q('bv').textContent=d.lb;q('cb').value=d.cb;q('cbv').textContent=d.cb}
-  q('cs').textContent=(d.ce?'ON':'OFF')+' · '+d.cc;q('winch').textContent=d.w+(d.wf?' · MAX RUN STOP (STOP 후 다시)':'');q('foot').textContent='차량 Wi-Fi '+(d.wi?'ON':'OFF')+' · ROUTE '+d.tn;drawMe()}
+ q('gsp').textContent=d.gf?fmt(d.sp)+' km/h':'--';q('gst').textContent=!d.ga?'NO DATA':(d.gf?'FIX · ':'NO FIX · ')+d.gs+' SAT'+(d.hd?' · HDOP '+(d.hd/10).toFixed(1):'');
+ q('gpos').textContent=d.gl?(posTxt()+(d.gf?'':' (마지막 위치'+(d.lt&&d.lt!=='--'?' '+d.lt:'')+')')):'위치 없음';q('gmap').disabled=q('gcp').disabled=!d.gl;
+ q('fan').textContent=d.fm+' / '+(d.fr?'RUN':'STOP')+' · '+d.fs+'°/'+d.fx+'°';q('lm').textContent=d.lm;
+ if(Date.now()-drag>2000){q('br').value=d.lb;q('bv').textContent=d.lb;q('cb').value=d.cb;q('cbv').textContent=d.cb}
+ q('cs').textContent=(d.ce?'ON':'OFF')+' · '+d.cc;q('winch').textContent=d.w+(d.wf?' · MAX RUN STOP (STOP 후 다시)':'');q('ax').textContent=d.ax==null?'--':(d.ax?'ON':'OFF');q('arst').textContent=d.ar==null?'--':'AUTO '+(d.ar?'ON':'OFF')+(d.as?' · REC':'');
+ q('foot').textContent=(d.gt&&d.gt!=='--'?d.gt+' · ':'')+'차량 Wi-Fi '+(d.wi?'ON':'OFF')+' · ROUTE '+d.tn;drawMe()}
 function posTxt(){return Number(st.la).toFixed(6)+','+Number(st.lo).toFixed(6)}
 function openMap(){if(!st.gl)return;window.open('https://www.google.com/maps/search/?api=1&query='+posTxt(),'_blank')}
 function copyPos(){if(!st.gl)return;const t=posTxt();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>alert('복사됨: '+t),()=>prompt('좌표를 길게 눌러 복사하세요',t))}else prompt('좌표를 길게 눌러 복사하세요',t)}
@@ -64,14 +67,14 @@ function loadReport(full){send('RSUM');if(full)send('RDATA')}
 function openReport(){q('modal').classList.add('open');loadReport(true);drawRoute();clearInterval(rpTimer);let k=0;rpTimer=setInterval(()=>{if(tr.loading)return;k++;loadReport(k%3===0)},5000)}
 function closeReport(){q('modal').classList.remove('open');clearInterval(rpTimer)}
 function rpCmd(c){cmd(c);setTimeout(()=>loadReport(true),600)}
-function loadRoute(){if(!rxc){alert('먼저 블루투스를 연결하세요');return}tr={info:null,pts:[],pg:0,next:0,loading:true};q('trn').textContent='불러오는 중...';q('kbtn').disabled=true;send('TRK')}
+function loadRoute(){if(!rxc){alert('먼저 블루투스를 연결하세요');return}tr={info:null,pts:[],pg:0,next:0,loading:true};q('trn').textContent='불러오는 중...';q('kbtn').disabled=true;q('gpxb').disabled=true;send('TRK')}
 function onTrkInfo(j){tr.info=j;tr.pg=j.pg;tr.next=0;tr.pts=[];if(!j.fs){tr.loading=false;q('trn').textContent='저장소 오류';return}if(!j.pg){tr.loading=false;drawRoute();return}send('TRKDATA0')}
 function onTrkPage(t){const a=t.indexOf(':',2),pg=Number(t.slice(2,a)),body=t.slice(a+1);if(!tr.loading||pg!==tr.next)return;
-  if(body)body.split(';').forEach(s=>{const v=s.split(',').map(Number);if(v.length===4)tr.pts.push({lat:v[0]/1e6,lon:v[1]/1e6,sec:v[2],spd:v[3]/10})});
-  tr.next++;q('trn').textContent='불러오는 중 '+tr.next+'/'+tr.pg;
-  if(tr.next<tr.pg)send('TRKDATA'+tr.next);else{tr.loading=false;drawRoute()}}
+ if(body)body.split(';').forEach(s=>{const v=s.split(',').map(Number);if(v.length===4)tr.pts.push({lat:v[0]/1e6,lon:v[1]/1e6,sec:v[2],spd:v[3]/10})});
+ tr.next++;q('trn').textContent='불러오는 중 '+tr.next+'/'+tr.pg;
+ if(tr.next<tr.pg)send('TRKDATA'+tr.next);else{tr.loading=false;drawRoute()}}
 function drawRoute(){const c=q('route'),x=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;x.scale(d,d);x.clearRect(0,0,w,h);x.fillStyle='#9fb3c7';x.font='12px Arial';
- const p=tr.pts.map(a=>[a.lat,a.lon]);if(!tr.loading)q('trn').textContent=tr.info?p.length+' points':'경로 불러오기를 누르세요';q('kbtn').disabled=p.length<1;
+ const p=tr.pts.map(a=>[a.lat,a.lon]);if(!tr.loading)q('trn').textContent=tr.info?p.length+' points':'경로 불러오기를 누르세요';q('kbtn').disabled=q('gpxb').disabled=p.length<1;
  if(mapOn()){drawMap(p);return}
  if(p.length<2){x.fillText(p.length?'위치 1개 기록됨':(tr.info?'기록된 경로 없음 (GPS FIX 상태에서 RSTART)':'경로 불러오기를 누르세요'),12,24);return}
  let la=p.map(a=>a[0]),lo=p.map(a=>a[1]),a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo),cl=Math.cos((a0+a1)/2*Math.PI/180),sx=(o1-o0)*cl||1e-6,sy=(a1-a0)||1e-6,k=Math.min((w-30)/sx,(h-30)/sy),ox=(w-sx*k)/2,oy=(h-sy*k)/2;const X=v=>ox+(v-o0)*cl*k,Y=v=>h-oy-(v-a0)*k;
@@ -80,7 +83,7 @@ function drawRoute(){const c=q('route'),x=c.getContext('2d'),w=c.clientWidth,h=c
  mk(p[0],'#45e19f','c');mk(p[p.length-1],'#ff6270','s');mk(tr.info&&tr.info.ms,'#ffd23f','t');mk(tr.info&&tr.info.mt,'#ff8a3d','d');
  const m=sy*111320;x.fillStyle='#9fb3c7';x.fillText('남북 약 '+(m>=1000?(m/1000).toFixed(2)+' km':m.toFixed(0)+' m'),8,h-8)}
 function kmlText(){const P=tr.pts,f=v=>v.toFixed(6),pm=(n,col,a,dsc)=>a?'<Placemark><name>'+n+'</name><description>'+dsc+'</description><Style><IconStyle><color>'+col+'</color></IconStyle></Style><Point><coordinates>'+f(a[1])+','+f(a[0])+',0</coordinates></Point></Placemark>\n':'';
- let s='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Summit Route</name>\n<description>points '+P.length+(rp?' / max speed '+rp.ms+' km/h / max temp '+rp.m+' C / distance '+(rp.d/1000).toFixed(2)+' km':'')+'</description>\n';
+ let s='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Summit Route</name>\n<description>'+(st.st&&st.st!=='--'?'start '+st.st+' KST / ':'')+'points '+P.length+(rp?' / max speed '+rp.ms+' km/h / max temp '+rp.m+' C / distance '+(rp.d/1000).toFixed(2)+' km':'')+'</description>\n';
  s+=pm('Start','ff9fe145',[P[0].lat,P[0].lon],'0 s')+pm('End','ff7062ff',[P[P.length-1].lat,P[P.length-1].lon],P[P.length-1].sec+' s');
  if(tr.info){s+=pm('Max speed','ff3fd2ff',tr.info.ms,rp?rp.ms+' km/h':'');s+=pm('Max temperature','ff3d8aff',tr.info.mt,rp?rp.m+' C':'')}
  s+='<Placemark><name>Route</name><Style><LineStyle><color>ffffd941</color><width>4</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>\n'+P.map(a=>f(a.lon)+','+f(a.lat)+',0').join('\n')+'\n</coordinates></LineString></Placemark>\n</Document></kml>\n';return s}
@@ -88,17 +91,29 @@ async function saveKml(){if(!tr.pts.length)return;const txt=kmlText(),name='summ
  try{const file=new File([txt],name,{type:'application/vnd.google-earth.kml+xml'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){}
  try{const u=URL.createObjectURL(new Blob([txt],{type:'application/vnd.google-earth.kml+xml'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
  catch(e){alert('이 앱에서는 파일 저장이 지원되지 않습니다. Wi-Fi 화면의 [경로 파일 받기]를 이용하세요.')}}
-function renderReport(){if(!rp)return;const tf=v=>v==null?'--':Number(v).toFixed(1)+'°C';q('rst').textContent=rp.st+(rp.st==='IDLE'?'':(rp.sv?' · SAVED':' · NOT SAVED'));q('rs').textContent=tf(rp.s);q('rm').textContent=tf(rp.m);q('rtm').textContent=rp.m==null?'--':ts(rp.ma);let cur=rp.st==='REC'?(st.tv?st.t:null):rp.e;q('rc').textContent=tf(cur);q('rise').textContent=(rp.s==null||cur==null)?'--':((cur-rp.s>=0?'+':'')+(cur-rp.s).toFixed(1)+'°C');q('rfon').textContent=rp.fo==null?'NOT RECORDED':ts(rp.fo);q('rend').textContent=tf(rp.e);q('rel').textContent=ts(rp.el);q('rspd').textContent=Number(rp.ms).toFixed(1)+' km/h';q('rdist').textContent=(rp.d/1000).toFixed(2)+' km';draw(rpData,rp.fs,rp.fx,rp.si||10)}
+function renderReport(){if(!rp)return;const tf=v=>v==null?'--':Number(v).toFixed(1)+'°C';q('rst').textContent=rp.st+(rp.st==='IDLE'?'':(rp.sv?' · SAVED':' · NOT SAVED'))+(rp.st==='IDLE'?'':' · '+(st.st||'--'));q('rs').textContent=tf(rp.s);q('rm').textContent=tf(rp.m);q('rtm').textContent=rp.m==null?'--':ts(rp.ma);let cur=rp.st==='REC'?(st.tv?st.t:null):rp.e;q('rc').textContent=tf(cur);q('rise').textContent=(rp.s==null||cur==null)?'--':((cur-rp.s>=0?'+':'')+(cur-rp.s).toFixed(1)+'°C');q('rfon').textContent=rp.fo==null?'NOT RECORDED':ts(rp.fo);q('rend').textContent=tf(rp.e);q('rel').textContent=ts(rp.el);q('rspd').textContent=Number(rp.ms).toFixed(1)+' km/h';q('rdist').textContent=(rp.d/1000).toFixed(2)+' km';q('ravg').textContent=st.mv?((rp.d/st.mv*3.6).toFixed(1)+' km/h'):'--';q('rmov').textContent=st.mv==null?'--':ts(st.mv)+' / '+ts(Math.max(0,rp.el-st.mv));q('ralt').textContent=st.ao?(st.al+' ~ '+st.ah+' m'):'--';q('rclb').textContent=st.ao?('+'+st.cl+' m'):'--';draw(rpData,rp.fs,rp.fx,rp.si||10)}
 function draw(data,fs,fx,si){let c=q('chart'),x=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;x.scale(d,d);x.clearRect(0,0,w,h);x.strokeStyle='#24445e';x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(35,i*h/5);x.lineTo(w-8,i*h/5);x.stroke()}let pts=data.map((v,i)=>({t:i*si,v:v})).filter(p=>p.v!=null);if(pts.length<2)return;let vals=pts.map(p=>p.v),mn=Math.min(...vals,fx)-2,mx=Math.max(...vals,fs)+2,tm=pts[pts.length-1].t||1;const py=v=>h-18-(v-mn)/(mx-mn)*(h-30),px=t=>35+t/tm*(w-45);x.fillStyle='#9fb3c7';x.font='11px Arial';x.fillText(mx.toFixed(0)+'°',2,py(mx)+4);x.fillText(mn.toFixed(0)+'°',2,py(mn));[[fs,'#ff8a65'],[fx,'#45e19f']].forEach(a=>{x.strokeStyle=a[1];x.setLineDash([5,4]);x.beginPath();x.moveTo(35,py(a[0]));x.lineTo(w-8,py(a[0]));x.stroke()});x.setLineDash([]);x.strokeStyle='#41d9ff';x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(p.t),py(p.v)):x.moveTo(px(p.t),py(p.v)));x.stroke()}
+/* ===== PATCH R3 : GPX 저장 / 최근 주행 5회 목록 ===== */
+function gpxText(){const f=v=>v.toFixed(6);return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Summit NY BLE" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Summit '+(st.st||'')+'</name><trkseg>\n'+tr.pts.map(a=>'<trkpt lat="'+f(a.lat)+'" lon="'+f(a.lon)+'"></trkpt>').join('\n')+'\n</trkseg></trk></gpx>\n'}
+async function saveGpx(){if(!tr.pts.length)return;const txt=gpxText(),name='summit_route.gpx',ty='application/gpx+xml';
+ try{const file=new File([txt],name,{type:ty});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){}
+ try{const u=URL.createObjectURL(new Blob([txt],{type:ty})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+ catch(e){alert('이 앱에서는 파일 저장이 지원되지 않습니다. Wi-Fi 화면의 [GPX 받기]를 이용하세요.')}}
+let hist=[];
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function loadHist(){if(!rxc){alert('먼저 블루투스를 연결하세요');return}hist=[];q('hist').innerHTML='<div class=label style="margin-top:8px">불러오는 중...</div>';send('HLIST')}
+function onHist(v){if(v==='NO RECORD'){hist=[];q('hist').innerHTML='<div class=label style="margin-top:8px">보관된 주행 기록 없음 (주행 종료·저장 시 자동 보관, 60초 미만 제외)</div>';return}hist.push(v);renderHist()}
+function renderHist(){q('hist').innerHTML=hist.map(v=>'<div class=item style="margin-top:8px;font-size:13px">'+esc(v)+'</div>').join('')+'<div class=label style="margin-top:8px">경로 보기 · KML · GPX 받기는 Wi-Fi 화면(192.168.4.1)에서 가능</div><div class=buttons><button class="wide stop" onclick="histClear()">보관 기록 전체 삭제</button></div>'}
+function histClear(){if(!confirm('보관된 주행 기록 5회를 모두 삭제할까요?\n(마지막 주행 경로는 유지)'))return;cmd('HCLEAR');setTimeout(loadHist,800)}
 /* ===== MAP : Leaflet + OpenStreetMap 지도 배경 (펌웨어 변경 없음) ===== */
 let LM={ok:false,fail:false,map:null,layer:null,me:null,view:'map'};
 try{LM.view=localStorage.getItem('summitMapView')||'map'}catch(e){}
 function loadLeaflet(){const src=['https://unpkg.com/leaflet@1.9.4/dist/','https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/'];
  const tryLoad=i=>{if(i>=src.length){LM.fail=true;mapState();return}
-  const c=document.createElement('link');c.rel='stylesheet';c.href=src[i]+'leaflet.css';document.head.appendChild(c);
-  const s=document.createElement('script');s.src=src[i]+'leaflet.js';
-  s.onload=()=>{LM.ok=!!window.L;if(!LM.ok){tryLoad(i+1);return}mapState();if(q('modal').classList.contains('open'))drawRoute()};
-  s.onerror=()=>{c.remove();s.remove();tryLoad(i+1)};document.head.appendChild(s)};
+ const c=document.createElement('link');c.rel='stylesheet';c.href=src[i]+'leaflet.css';document.head.appendChild(c);
+ const s=document.createElement('script');s.src=src[i]+'leaflet.js';
+ s.onload=()=>{LM.ok=!!window.L;if(!LM.ok){tryLoad(i+1);return}mapState();if(q('modal').classList.contains('open'))drawRoute()};
+ s.onerror=()=>{c.remove();s.remove();tryLoad(i+1)};document.head.appendChild(s)};
  tryLoad(0)}
 function mapOn(){return LM.ok&&LM.view==='map'}
 function mapState(){const on=mapOn();q('rmap').classList.toggle('on',on);q('route').classList.toggle('off',on);
@@ -110,18 +125,18 @@ function ico(s,c){const sh=s==='c'?'<circle cx="10" cy="10" r="7"/>':s==='s'?'<r
 function ensureMap(){if(LM.map)return LM.map;
  const m=L.map('rmap',{zoomControl:true});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'})
-  .on('tileerror',()=>{q('mapst').textContent='지도 타일 오류 · 인터넷 확인 (그래픽 보기 사용 가능)'}).addTo(m);
+ .on('tileerror',()=>{q('mapst').textContent='지도 타일 오류 · 인터넷 확인 (그래픽 보기 사용 가능)'}).addTo(m);
  L.control.scale({imperial:false}).addTo(m);LM.layer=L.layerGroup().addTo(m);m.setView([36.5,127.8],7);LM.map=m;return m}
 function drawMap(p){const m=ensureMap();m.invalidateSize(false);LM.layer.clearLayers();
  const add=(a,s,c,t)=>{if(a)L.marker(a,{icon:ico(s,c)}).bindPopup(t).addTo(LM.layer)};
  if(p.length){const P=tr.pts,last=P[P.length-1];
-  L.polyline(p,{color:'#07111d',weight:8,opacity:.45}).addTo(LM.layer);
-  const line=L.polyline(p,{color:'#41d9ff',weight:4,opacity:.95}).addTo(LM.layer);
-  add(p[0],'c','#45e19f','시작 · 0 s');
-  add(p[p.length-1],'s','#ff6270','종료 · '+ts(last.sec));
-  if(tr.info){add(tr.info.ms,'t','#ffd23f','최고속도'+(rp?' · '+Number(rp.ms).toFixed(1)+' km/h':''));
-   add(tr.info.mt,'d','#ff8a3d','최고온도'+(rp&&rp.m!=null?' · '+Number(rp.m).toFixed(1)+'°C':''))}
-  if(p.length>1)m.fitBounds(line.getBounds(),{padding:[28,28],maxZoom:19});else m.setView(p[0],18)}
+ L.polyline(p,{color:'#07111d',weight:8,opacity:.45}).addTo(LM.layer);
+ const line=L.polyline(p,{color:'#41d9ff',weight:4,opacity:.95}).addTo(LM.layer);
+ add(p[0],'c','#45e19f','시작 · 0 s');
+ add(p[p.length-1],'s','#ff6270','종료 · '+ts(last.sec));
+ if(tr.info){add(tr.info.ms,'t','#ffd23f','최고속도'+(rp?' · '+Number(rp.ms).toFixed(1)+' km/h':''));
+ add(tr.info.mt,'d','#ff8a3d','최고온도'+(rp&&rp.m!=null?' · '+Number(rp.m).toFixed(1)+'°C':''))}
+ if(p.length>1)m.fitBounds(line.getBounds(),{padding:[28,28],maxZoom:19});else m.setView(p[0],18)}
  else if(st.gl)m.setView([Number(st.la),Number(st.lo)],17);
  drawMe()}
 function drawMe(){if(!LM.map||!st.gl)return;const a=[Number(st.la),Number(st.lo)],t='현재 위치'+(st.gf?' · FIX '+st.gs+' SAT':' · 마지막 위치');
