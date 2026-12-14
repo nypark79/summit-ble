@@ -8,8 +8,18 @@
 .st{color:#45e19f;font-weight:700}details>summary{color:var(--m);font-size:13px;font-weight:700;padding:4px 0;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}details>summary::-webkit-details-marker{display:none}details>summary::before{content:'▸ '}details[open]>summary::before{content:'▾ '}
 #dlg{display:none;position:fixed;inset:0;background:#02080dd9;z-index:2000;align-items:center;justify-content:center;padding:18px}#dlg.open{display:flex}#dlg .box{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:18px;width:100%;max-width:420px}#dlg .msg{white-space:pre-wrap;font-size:15px;line-height:1.5;margin-bottom:12px;word-break:break-all}#dlg input{width:100%;font-size:18px;padding:10px;border-radius:10px;border:1px solid var(--l);background:var(--i);color:#fff;margin-bottom:12px;-webkit-user-select:text;user-select:text}#dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0d2a40f2;border:1px solid var(--a);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:3000;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92%;text-align:center}#toast.show{opacity:1}
+
+.ra{margin-top:10px}.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--m);margin:8px 0}.leg span{display:inline-flex;align-items:center}.leg i,.sw{display:inline-block;width:16px;height:8px;border-radius:3px;margin-right:5px;vertical-align:middle}.leg i.legstop{width:11px;height:11px;border-radius:50%;background:#6b7785;border:2px solid #fff}.leg i.legcur{width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid #07111d;box-shadow:0 0 0 2px #fff}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 10px}.chips label{display:flex;align-items:center;gap:8px;background:var(--i);border:1px solid var(--l);border-radius:10px;padding:9px 10px;font-size:13px}.chips input{width:18px;height:18px;margin:0;accent-color:#45e19f}
+.prow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:4px 0 10px}.prow button{min-height:40px;padding:8px}
+.ra input[type=range]{margin:6px 0;accent-color:#41d9ff}#raA{accent-color:#45e19f}#raB{accent-color:#ff6270}
+.chart2{width:100%;height:150px;background:var(--i);border-radius:12px;margin-top:10px;touch-action:pan-y}
+.bar{display:grid;grid-template-columns:104px 1fr 58px;gap:8px;align-items:center;font-size:12px;padding:3px 0}.bt{height:8px;background:#173047;border-radius:4px;overflow:hidden}.bt i{display:block;height:100%}.bar b{text-align:right}
+.arw{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:13px solid #fff;filter:drop-shadow(0 0 1.5px #000)}
+.stp{width:20px;height:20px;border-radius:50%;background:#6b7785;border:2px solid #fff;color:#fff;font:700 11px Arial;display:flex;align-items:center;justify-content:center}
+.cur{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #07111d;box-shadow:0 0 0 3px #fff}
 </style></head><body><main>
-<div class=card><div class=title>SUMMIT SMART CONTROLLER NY</div><div class=sub>BLE CONTROL · V3.3.3 · MAP R4 UI (펌웨어 PATCH R3) · 블루투스 제어 (휴대폰 인터넷 정상 사용)</div>
+<div class=card><div class=title>SUMMIT SMART CONTROLLER NY</div><div class=sub>BLE CONTROL · V3.3.3 · MAP R5 UI (펌웨어 PATCH R3) · 블루투스 제어 (휴대폰 인터넷 정상 사용)</div>
 <div class=buttons><button id=cbtn class="wide go" onclick="connect()">BLUETOOTH 연결</button></div><div id=conn class=label style="margin-top:8px">미연결 · iPhone은 Bluefy 앱에서 열어 주세요</div></div>
 <div class=card><div class=label>MOTOR TEMPERATURE</div><div id=temp class=temp>--</div><div class=grid><div class=item><div class=label>RAW</div><div id=raw class=value>--</div></div><div class=item><div class=label>OFFSET</div><div id=off class=value>--</div></div><div class=item><div class=label>RX CH2</div><div id=rx class=value>--</div></div><div class=item><div class=label>REPORT</div><div id=rps class=value>--</div></div><div class=item><div class=label>GPS SPEED</div><div id=gsp class=value>--</div></div><div class=item><div class=label>GPS</div><div id=gst class=value>--</div></div></div><div class=label style="margin-top:8px">POSITION · <span id=gpos>--</span></div><div class=buttons><button id=gmap class=half onclick="openMap()" disabled>지도에서 보기</button><button id=gcp onclick="copyPos()" disabled>좌표 복사</button></div></div>
 <div class=card><div class=label>VEHICLE LIGHT · <span id=lm class=st>--</span></div><div class=buttons><button onclick="cmd('OFF')">OFF</button><button onclick="cmd('1')">RUN</button><button onclick="cmd('2')">BOUNCE</button><button onclick="cmd('3')">SCANNER</button><button onclick="cmd('4')">SEARCH</button><button onclick="cmd('5')">RAINBOW</button><button onclick="cmd('6')">POLICE</button><button onclick="cmd('L')">LEFT</button><button onclick="cmd('R')">RIGHT</button><button onclick="cmd('H')">HAZARD</button><button onclick="cmd('C')">CLEAR</button><button onclick="cmd('ON')">ON</button></div><p class=label>BRIGHTNESS <span id=bv>50</span>%</p><input id=br type=range min=10 max=90 step=10 value=50 oninput="bv.textContent=this.value;drag=Date.now()" onchange="cmd('B'+this.value)"></div>
@@ -22,7 +32,16 @@
 </main>
 <div id=dlg role=dialog aria-modal=true><div class=box><div id=dlgm class=msg></div><input id=dlgi type=text inputmode=decimal style="display:none"><div class=row2><button id=dlgc type=button>취소</button><button id=dlgo type=button class=go>확인</button></div></div></div><div id=toast role=status aria-live=polite></div>
 <div id=modal class=modal><div class="card report"><div class=title>DRIVING REPORT</div><div class=sub>온도 · 속도 · 경로 기록 · 온도 10초 / 경로 5초 또는 3m 이동 · 최대 120분 · 저장은 SAVE / STOP 시 (AUTO REC: 3km/h 5초 시작 · 정차 3분 자동 저장) · <b id=rst>--</b></div><div class=stats><div class=item><div class=label>START</div><div id=rs class=value>--</div></div><div class=item><div class=label>CURRENT / END</div><div id=rc class=value>--</div></div><div class=item><div class=label>MAX</div><div id=rm class=value>--</div></div><div class=item><div class=label>TIME TO MAX</div><div id=rtm class=value>--</div></div></div><canvas id=chart class=chart></canvas><div class=item><div class=row><span>RISE</span><b id=rise>--</b></div><div class=row><span>FIRST FAN ON</span><b id=rfon>--</b></div><div class=row><span>END</span><b id=rend>--</b></div><div class=row><span>ELAPSED</span><b id=rel>--</b></div><div class=row><span>MAX SPEED</span><b id=rspd>--</b></div><div class=row><span>DISTANCE</span><b id=rdist>--</b></div><div class=row><span>AVG SPEED (이동 중)</span><b id=ravg>--</b></div><div class=row><span>MOVING / STOPPED</span><b id=rmov>--</b></div><div class=row><span>ALTITUDE MIN~MAX (GPS 참고)</span><b id=ralt>--</b></div><div class=row><span>CLIMB (GPS 참고)</span><b id=rclb>--</b></div></div>
-<div class=label style="margin-top:10px">ROUTE · <span id=trn>--</span> · ● 시작(녹) ■ 종료(적) ▲ 최고속도(황) ◆ 최고온도(주황) ● 현재(청) · <span id=mapst>지도 불러오는 중...</span></div><div class=rwrap><div id=rmap class=rmap></div><canvas id=route class=chart></canvas><button id=mtg class=mtg onclick="toggleMap()">그래픽 보기</button></div><div class=buttons><button class=half onclick="loadRoute()">경로 불러오기 (블루투스)</button><button id=kbtn onclick="saveKml()" disabled>KML 저장</button></div><div class=buttons><button id=gpxb onclick="saveGpx()" disabled>GPX 저장</button><button class=half onclick="loadHist()">최근 주행 5회 (목록)</button></div><div id=hist></div>
+<div class=label style="margin-top:10px">ROUTE · <span id=trn>--</span> · ● 시작(녹) ■ 종료(적) ▲ 최고속도(황) ◆ 최고온도(주황) ● 현재(청) · <span id=mapst>지도 불러오는 중...</span></div><div class=rwrap><div id=rmap class=rmap></div><canvas id=route class=chart></canvas><button id=mtg class=mtg onclick="toggleMap()">그래픽 보기</button></div>
+<div id=ra class=ra style="display:none"><div id=raLeg class=leg></div>
+<div class=chips><label><input type=checkbox id=oCol>속도 색상</label><label><input type=checkbox id=oStop>정지 지점</label><label><input type=checkbox id=oArr>방향 화살표</label><label><input type=checkbox id=oFlt>튀는 점 제외</label></div>
+<div class=label>재생 위치 · <b id=raCurT class=st>--</b></div>
+<div class=prow><button id=raPlay type=button>재생</button><input id=raCur type=range min=0 max=0 value=0 aria-label="재생 위치"></div>
+<div class=label>구간 선택 · 시작(초록) ~ 끝(빨강) · <b id=raRngT class=st>--</b></div>
+<input id=raA type=range min=0 max=0 value=0 aria-label="구간 시작"><input id=raB type=range min=0 max=0 value=0 aria-label="구간 끝">
+<div class=buttons><button type=button onclick="raFull()">전체 구간</button><button type=button class=half onclick="raZoom()">선택 구간 확대</button></div>
+<div class=label style="margin-top:10px">속도(색 실선) · 모터 온도(주황 점선) · 회색 막대 = 정지 · 그래프를 눌러 위치 이동</div>
+<canvas id=raChart class=chart2></canvas><div class=item id=raSum style="margin-top:10px"></div></div><div class=buttons><button class=half onclick="loadRoute()">경로 불러오기 (블루투스)</button><button id=kbtn onclick="saveKml()" disabled>KML 저장</button></div><div class=buttons><button id=gpxb onclick="saveGpx()" disabled>GPX 저장</button><button class=half onclick="loadHist()">최근 주행 5회 (목록)</button></div><div id=hist></div>
 <div class=buttons><button onclick="rpCmd('RSTART')">START</button><button onclick="rpCmd('RSAVE')">SAVE</button><button onclick="rpCmd('RSTOP')">STOP</button><button class=stop onclick="rpReset()">RESET</button><button style="grid-column:span 2" onclick=closeReport()>CLOSE</button></div></div></div>
 <script>
 const SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e',RXU='6e400002-b5a3-f393-e0a9-e50e24dcca9e',TXU='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
@@ -71,7 +90,7 @@ hold('wout','WO');hold('win','WI');document.addEventListener('visibilitychange',
 function ts(s){if(s==null)return'--';s=Math.floor(s);let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;return(h?h+'h ':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 function loadReport(full){send('RSUM');if(full)send('RDATA')}
 function openReport(){q('modal').classList.add('open');loadReport(true);drawRoute();clearInterval(rpTimer);let k=0;rpTimer=setInterval(()=>{if(tr.loading)return;k++;loadReport(k%3===0)},5000)}
-function closeReport(){q('modal').classList.remove('open');clearInterval(rpTimer)}
+function closeReport(){q('modal').classList.remove('open');clearInterval(rpTimer);raStopPlay()}
 function rpCmd(c){cmd(c);setTimeout(()=>loadReport(true),600)}
 function loadRoute(){if(!rxc){toast('먼저 BLUETOOTH 연결을 눌러 주세요');return}tr={info:null,pts:[],pg:0,next:0,loading:true};q('trn').textContent='불러오는 중...';q('kbtn').disabled=true;q('gpxb').disabled=true;send('TRK')}
 function onTrkInfo(j){tr.info=j;tr.pg=j.pg;tr.next=0;tr.pts=[];if(!j.fs){tr.loading=false;q('trn').textContent='저장소 오류';return}if(!j.pg){tr.loading=false;drawRoute();return}send('TRKDATA0')}
@@ -79,25 +98,25 @@ function onTrkPage(t){const a=t.indexOf(':',2),pg=Number(t.slice(2,a)),body=t.sl
  if(body)body.split(';').forEach(s=>{const v=s.split(',').map(Number);if(v.length===4)tr.pts.push({lat:v[0]/1e6,lon:v[1]/1e6,sec:v[2],spd:v[3]/10})});
  tr.next++;q('trn').textContent='불러오는 중 '+tr.next+'/'+tr.pg;
  if(tr.next<tr.pg)send('TRKDATA'+tr.next);else{tr.loading=false;drawRoute()}}
-function drawRoute(){const c=q('route'),x=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;x.scale(d,d);x.clearRect(0,0,w,h);x.fillStyle='#9fb3c7';x.font='12px Arial';
- const p=tr.pts.map(a=>[a.lat,a.lon]);if(!tr.loading)q('trn').textContent=tr.info?p.length+' points':'경로 불러오기를 누르세요';q('kbtn').disabled=q('gpxb').disabled=p.length<1;
- if(mapOn()){drawMap(p);return}
- if(p.length<2){x.fillText(p.length?'위치 1개 기록됨':(tr.info?'기록된 경로 없음 (GPS FIX 상태에서 RSTART)':'경로 불러오기를 누르세요'),12,24);return}
- let la=p.map(a=>a[0]),lo=p.map(a=>a[1]),a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo),cl=Math.cos((a0+a1)/2*Math.PI/180),sx=(o1-o0)*cl||1e-6,sy=(a1-a0)||1e-6,k=Math.min((w-30)/sx,(h-30)/sy),ox=(w-sx*k)/2,oy=(h-sy*k)/2;const X=v=>ox+(v-o0)*cl*k,Y=v=>h-oy-(v-a0)*k;
- x.strokeStyle='#41d9ff';x.lineWidth=3;x.beginPath();p.forEach((a,i)=>i?x.lineTo(X(a[1]),Y(a[0])):x.moveTo(X(a[1]),Y(a[0])));x.stroke();
- const mk=(a,c,s)=>{if(!a)return;x.fillStyle=c;const u=X(a[1]),v=Y(a[0]);x.beginPath();if(s==='c')x.arc(u,v,6,0,7);else if(s==='s')x.rect(u-6,v-6,12,12);else if(s==='t'){x.moveTo(u,v-8);x.lineTo(u+7,v+6);x.lineTo(u-7,v+6)}else{x.moveTo(u,v-8);x.lineTo(u+7,v);x.lineTo(u,v+8);x.lineTo(u-7,v)}x.fill()};
- mk(p[0],'#45e19f','c');mk(p[p.length-1],'#ff6270','s');mk(tr.info&&tr.info.ms,'#ffd23f','t');mk(tr.info&&tr.info.mt,'#ff8a3d','d');
- const m=sy*111320;x.fillStyle='#9fb3c7';x.fillText('남북 약 '+(m>=1000?(m/1000).toFixed(2)+' km':m.toFixed(0)+' m'),8,h-8)}
-function kmlText(){const P=tr.pts,f=v=>v.toFixed(6),pm=(n,col,a,dsc)=>a?'<Placemark><name>'+n+'</name><description>'+dsc+'</description><Style><IconStyle><color>'+col+'</color></IconStyle></Style><Point><coordinates>'+f(a[1])+','+f(a[0])+',0</coordinates></Point></Placemark>\n':'';
- let s='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Summit Route</name>\n<description>'+(st.st&&st.st!=='--'?'start '+st.st+' KST / ':'')+'points '+P.length+(rp?' / max speed '+rp.ms+' km/h / max temp '+rp.m+' C / distance '+(rp.d/1000).toFixed(2)+' km':'')+'</description>\n';
+function drawRoute(){raPrep();const P=RA.P;
+ if(!tr.loading)q('trn').textContent=tr.info?(tr.pts.length+' points'+(RA.drop?' (튀는 점 '+RA.drop+'개 제외 표시)':'')):'경로 불러오기를 누르세요';
+ q('kbtn').disabled=q('gpxb').disabled=tr.pts.length<1;q('ra').style.display=P.length>1?'block':'none';
+ if(mapOn())drawMap();else drawCanvas();raInfo();raGraph()}
+function kmlCol(hx){return'ff'+hx.slice(5,7)+hx.slice(3,5)+hx.slice(1,3)}
+function kmlText(){const P=RA.P.length?RA.P:tr.pts,f=v=>v.toFixed(6),pm=(n,col,a,dsc)=>a?'<Placemark><name>'+n+'</name><description>'+dsc+'</description><Style><IconStyle><color>'+col+'</color></IconStyle></Style><Point><coordinates>'+f(a[1])+','+f(a[0])+',0</coordinates></Point></Placemark>\n':'';
+ let s='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Summit Route</name>\n<description>'+(st.st&&st.st!=='--'?'start '+st.st+' KST / ':'')+'points '+P.length+(rp?' / max speed '+rp.ms+' km/h / max temp '+rp.m+' C / distance '+(rp.d/1000).toFixed(2)+' km':'')+' / speed color: '+SB.map(b=>b[2]).join(', ')+' km/h</description>\n';
+ s+=SB.map((b,i)=>'<Style id="v'+i+'"><LineStyle><color>'+kmlCol(b[1])+'</color><width>4</width></LineStyle></Style>').join('')+'\n';
  s+=pm('Start','ff9fe145',[P[0].lat,P[0].lon],'0 s')+pm('End','ff7062ff',[P[P.length-1].lat,P[P.length-1].lon],P[P.length-1].sec+' s');
  if(tr.info){s+=pm('Max speed','ff3fd2ff',tr.info.ms,rp?rp.ms+' km/h':'');s+=pm('Max temperature','ff3d8aff',tr.info.mt,rp?rp.m+' C':'')}
- s+='<Placemark><name>Route</name><Style><LineStyle><color>ffffd941</color><width>4</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>\n'+P.map(a=>f(a.lon)+','+f(a.lat)+',0').join('\n')+'\n</coordinates></LineString></Placemark>\n</Document></kml>\n';return s}
+ if(P===RA.P)RA.stops.forEach((t,n)=>{s+=pm('Stop '+(n+1),'ff85776b',[P[t.i].lat,P[t.i].lon],ts(t.dur)+' (elapsed '+ts(P[t.i].sec)+')')});
+ if(P.length>1){s+='<Folder><name>Route (speed color)</name>\n';let g=[P[0]],kb=sBin(P[0].spd);const out=()=>{s+='<Placemark><name>'+SB[kb][2]+' km/h</name><styleUrl>#v'+kb+'</styleUrl><LineString><tessellate>1</tessellate><coordinates>'+g.map(a=>f(a.lon)+','+f(a.lat)+',0').join(' ')+'</coordinates></LineString></Placemark>\n'};
+  for(let i=1;i<P.length;i++){const b=sBin(P[i-1].spd);if(b!==kb){out();g=[P[i-1]];kb=b}g.push(P[i])}out();s+='</Folder>\n'}
+ return s+'</Document></kml>\n'}
 async function saveKml(){if(!tr.pts.length)return;const txt=kmlText(),name='summit_route.kml';
  try{const file=new File([txt],name,{type:'application/vnd.google-earth.kml+xml'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){}
  try{const u=URL.createObjectURL(new Blob([txt],{type:'application/vnd.google-earth.kml+xml'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
  catch(e){info('이 앱에서는 파일 저장이 지원되지 않습니다.\nWi-Fi 화면의 [경로 파일 받기]를 이용하세요.')}}
-function renderReport(){if(!rp)return;const tf=v=>v==null?'--':Number(v).toFixed(1)+'°C';q('rst').textContent=rp.st+(rp.st==='IDLE'?'':(rp.sv?' · SAVED':' · NOT SAVED'))+(rp.st==='IDLE'?'':' · '+(st.st||'--'));q('rs').textContent=tf(rp.s);q('rm').textContent=tf(rp.m);q('rtm').textContent=rp.m==null?'--':ts(rp.ma);let cur=rp.st==='REC'?(st.tv?st.t:null):rp.e;q('rc').textContent=tf(cur);q('rise').textContent=(rp.s==null||cur==null)?'--':((cur-rp.s>=0?'+':'')+(cur-rp.s).toFixed(1)+'°C');q('rfon').textContent=rp.fo==null?'NOT RECORDED':ts(rp.fo);q('rend').textContent=tf(rp.e);q('rel').textContent=ts(rp.el);q('rspd').textContent=Number(rp.ms).toFixed(1)+' km/h';q('rdist').textContent=(rp.d/1000).toFixed(2)+' km';q('ravg').textContent=st.mv?((rp.d/st.mv*3.6).toFixed(1)+' km/h'):'--';q('rmov').textContent=st.mv==null?'--':ts(st.mv)+' / '+ts(Math.max(0,rp.el-st.mv));q('ralt').textContent=st.ao?(st.al+' ~ '+st.ah+' m'):'--';q('rclb').textContent=st.ao?('+'+st.cl+' m'):'--';draw(rpData,rp.fs,rp.fx,rp.si||10)}
+function renderReport(){if(!rp)return;const tf=v=>v==null?'--':Number(v).toFixed(1)+'°C';q('rst').textContent=rp.st+(rp.st==='IDLE'?'':(rp.sv?' · SAVED':' · NOT SAVED'))+(rp.st==='IDLE'?'':' · '+(st.st||'--'));q('rs').textContent=tf(rp.s);q('rm').textContent=tf(rp.m);q('rtm').textContent=rp.m==null?'--':ts(rp.ma);let cur=rp.st==='REC'?(st.tv?st.t:null):rp.e;q('rc').textContent=tf(cur);q('rise').textContent=(rp.s==null||cur==null)?'--':((cur-rp.s>=0?'+':'')+(cur-rp.s).toFixed(1)+'°C');q('rfon').textContent=rp.fo==null?'NOT RECORDED':ts(rp.fo);q('rend').textContent=tf(rp.e);q('rel').textContent=ts(rp.el);q('rspd').textContent=Number(rp.ms).toFixed(1)+' km/h';q('rdist').textContent=(rp.d/1000).toFixed(2)+' km';q('ravg').textContent=st.mv?((rp.d/st.mv*3.6).toFixed(1)+' km/h'):'--';q('rmov').textContent=st.mv==null?'--':ts(st.mv)+' / '+ts(Math.max(0,rp.el-st.mv));q('ralt').textContent=st.ao?(st.al+' ~ '+st.ah+' m'):'--';q('rclb').textContent=st.ao?('+'+st.cl+' m'):'--';draw(rpData,rp.fs,rp.fx,rp.si||10);if(RA.P.length>1){raGraph();q('raCurT').textContent=ptTxt(RA.cur)}}
 function draw(data,fs,fx,si){let c=q('chart'),x=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;x.scale(d,d);x.clearRect(0,0,w,h);x.strokeStyle='#24445e';x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(35,i*h/5);x.lineTo(w-8,i*h/5);x.stroke()}let pts=data.map((v,i)=>({t:i*si,v:v})).filter(p=>p.v!=null);if(pts.length<2)return;let vals=pts.map(p=>p.v),mn=Math.min(...vals,fx)-2,mx=Math.max(...vals,fs)+2,tm=pts[pts.length-1].t||1;const py=v=>h-18-(v-mn)/(mx-mn)*(h-30),px=t=>35+t/tm*(w-45);x.fillStyle='#9fb3c7';x.font='11px Arial';x.fillText(mx.toFixed(0)+'°',2,py(mx)+4);x.fillText(mn.toFixed(0)+'°',2,py(mn));[[fs,'#ff8a65'],[fx,'#45e19f']].forEach(a=>{x.strokeStyle=a[1];x.setLineDash([5,4]);x.beginPath();x.moveTo(35,py(a[0]));x.lineTo(w-8,py(a[0]));x.stroke()});x.setLineDash([]);x.strokeStyle='#41d9ff';x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(p.t),py(p.v)):x.moveTo(px(p.t),py(p.v)));x.stroke()}
 /* ===== R4 UI : 화면 안 대화상자 · 알림 · 선택 표시 ===== */
 let tT=null,tLast='',tAt=0;
@@ -164,20 +183,95 @@ function ensureMap(){if(LM.map)return LM.map;
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'})
  .on('tileerror',()=>{q('mapst').textContent='지도 타일 오류 · 인터넷 확인 (그래픽 보기 사용 가능)'}).addTo(m);
  L.control.scale({imperial:false}).addTo(m);LM.layer=L.layerGroup().addTo(m);m.setView([36.5,127.8],7);LM.map=m;return m}
-function drawMap(p){const m=ensureMap();m.invalidateSize(false);LM.layer.clearLayers();
- const add=(a,s,c,t)=>{if(a)L.marker(a,{icon:ico(s,c)}).bindPopup(t).addTo(LM.layer)};
- if(p.length){const P=tr.pts,last=P[P.length-1];
- L.polyline(p,{color:'#07111d',weight:8,opacity:.45}).addTo(LM.layer);
- const line=L.polyline(p,{color:'#41d9ff',weight:4,opacity:.95}).addTo(LM.layer);
- add(p[0],'c','#45e19f','시작 · 0 s');
- add(p[p.length-1],'s','#ff6270','종료 · '+ts(last.sec));
- if(tr.info){add(tr.info.ms,'t','#ffd23f','최고속도'+(rp?' · '+Number(rp.ms).toFixed(1)+' km/h':''));
- add(tr.info.mt,'d','#ff8a3d','최고온도'+(rp&&rp.m!=null?' · '+Number(rp.m).toFixed(1)+'°C':''))}
- if(p.length>1)m.fitBounds(line.getBounds(),{padding:[28,28],maxZoom:19});else m.setView(p[0],18)}
+function drawMap(){const m=ensureMap();m.invalidateSize(false);LM.layer.clearLayers();
+ const P=RA.P,add=(a,s,c,t)=>{if(a)L.marker(a,{icon:ico(s,c)}).bindPopup(t).addTo(LM.layer)};
+ if(P.length){const ll=P.map(a=>[a.lat,a.lon]),full=RA.a===0&&RA.b===P.length-1,last=P[P.length-1];
+ L.polyline(ll,{color:'#07111d',weight:8,opacity:.45,interactive:false}).addTo(LM.layer);
+ const seg=(g,b,inr)=>{L.polyline(g,{color:RA.opt.color?SB[b][1]:'#41d9ff',weight:inr?5:3,opacity:inr?.95:.22}).on('click',e=>raPick(e.latlng)).addTo(LM.layer)};
+ let g=[ll[0]],kb=-1,ki=null;for(let i=1;i<P.length;i++){const b=RA.opt.color?sBin(P[i-1].spd):0,inr=full||(i>RA.a&&i<=RA.b);if(ki!==null&&(b!==kb||inr!==ki)){seg(g,kb,ki);g=[ll[i-1]]}kb=b;ki=inr;g.push(ll[i])}if(ki!==null)seg(g,kb,ki);
+ if(RA.opt.arrows&&P.length>1){const stp=raArrowStep();let nx=stp;for(let i=1;i<P.length;i++){if(RA.cum[i]<nx)continue;nx=RA.cum[i]+stp;if(hav(P[i-1],P[i])<0.5)continue;
+  L.marker(ll[i],{icon:L.divIcon({className:'mk',html:'<div class=arw style="transform:rotate('+brg(P[i-1],P[i]).toFixed(0)+'deg)"></div>',iconSize:[12,13],iconAnchor:[6,6]}),interactive:false}).addTo(LM.layer)}}
+ if(RA.opt.stops)RA.stops.forEach((s,n)=>{L.marker(ll[s.i],{icon:L.divIcon({className:'mk',html:'<div class=stp>'+(n+1)+'</div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:500}).bindPopup('정지 #'+(n+1)+' · '+ts(s.dur)+'<br>경과 '+ts(P[s.i].sec)+' ~ '+ts(P[s.j].sec)).addTo(LM.layer)});
+ add(ll[0],'c','#45e19f','시작 · 0 s');add(ll[ll.length-1],'s','#ff6270','종료 · '+ts(last.sec));
+ if(tr.info){add(tr.info.ms,'t','#ffd23f','최고속도'+(rp?' · '+Number(rp.ms).toFixed(1)+' km/h':''));add(tr.info.mt,'d','#ff8a3d','최고온도'+(rp&&rp.m!=null?' · '+Number(rp.m).toFixed(1)+'°C':''))}
+ if(LM.fk!==RA.dk){LM.fk=RA.dk;if(P.length>1)m.fitBounds(ll,{padding:[28,28],maxZoom:19});else m.setView(ll[0],18)}}
  else if(st.gl)m.setView([Number(st.la),Number(st.lo)],17);
- drawMe()}
+ raCursor();drawMe()}
 function drawMe(){if(!LM.map||!st.gl)return;const a=[Number(st.la),Number(st.lo)],t='현재 위치'+(st.gf?' · FIX '+st.gs+' SAT':' · 마지막 위치');
  if(!LM.me)LM.me=L.marker(a,{icon:L.divIcon({className:'mk',html:'<div class=me></div>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000}).bindPopup(t).addTo(LM.map);
  else{LM.me.setLatLng(a);LM.me.setPopupContent(t)}}
-mapState();loadLeaflet();
+/* ===== R5 : 주행 경로 분석 (펌웨어 변경 없음 · 기존 경로 데이터 lat/lon/sec/spd 사용) ===== */
+const SB=[[5,'#3b8bff','0~5'],[15,'#2ec27e','5~15'],[25,'#ffd23f','15~25'],[35,'#ff8a3d','25~35'],[Infinity,'#ff4d5e','35+']];
+const sBin=v=>{for(let i=0;i<SB.length;i++)if(v<SB[i][0])return i;return SB.length-1};
+const STOP_KMH=2,STOP_SEC=10,SPIKE_KMH=100,ARROW_M=40;
+let RA={opt:{color:true,stops:true,arrows:true,filter:true},P:[],stops:[],cum:[],key:'',dk:'',cur:0,a:0,b:0,play:null,drop:0,czoom:false,gx:null};
+try{Object.assign(RA.opt,JSON.parse(localStorage.getItem('summitRA')||'{}'))}catch(e){}
+function hav(a,b){const R=6371000,k=Math.PI/180,dA=(b.lat-a.lat)*k,dO=(b.lon-a.lon)*k,h=Math.sin(dA/2)**2+Math.cos(a.lat*k)*Math.cos(b.lat*k)*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
+function brg(a,b){const k=Math.PI/180,y=Math.sin((b.lon-a.lon)*k)*Math.cos(b.lat*k),x=Math.cos(a.lat*k)*Math.sin(b.lat*k)-Math.sin(a.lat*k)*Math.cos(b.lat*k)*Math.cos((b.lon-a.lon)*k);return(Math.atan2(y,x)/k+360)%360}
+function raFilter(s){if(!RA.opt.filter||s.length<3)return s.slice();const o=[s[0]];for(let i=1;i<s.length;i++){const p=o[o.length-1],c=s[i],d=hav(p,c),dt=c.sec-p.sec;if(dt>0?d/dt*3.6>SPIKE_KMH:d>30)continue;o.push(c)}return o.length>=s.length*0.5?o:s.slice()}
+function raPrep(){const s=tr.pts,dk=s.length+'|'+(s.length?s[0].sec+'|'+s[s.length-1].sec+'|'+s[0].lat:''),key=dk+'|'+RA.opt.filter;if(key===RA.key)return;RA.key=key;RA.dk=dk;raStopPlay();
+ const P=RA.P=raFilter(s);RA.drop=s.length-P.length;RA.cum=[0];for(let i=1;i<P.length;i++)RA.cum.push(RA.cum[i-1]+hav(P[i-1],P[i]));
+ RA.stops=[];for(let i=0;i<P.length;){if(P[i].spd<STOP_KMH){let j=i;while(j+1<P.length&&P[j+1].spd<STOP_KMH)j++;const dur=P[j].sec-P[i].sec;if(dur>=STOP_SEC)RA.stops.push({i,j,dur});i=j+1}else i++}
+ const n=Math.max(0,P.length-1);RA.a=0;RA.b=n;RA.cur=0;RA.czoom=false;
+ [['raCur',0],['raA',0],['raB',n]].forEach(([id,v])=>{const e=q(id);e.max=n;e.value=v})}
+function tempAt(sec){if(!rpData.length)return null;const si=(rp&&rp.si)||10,i=Math.round(sec/si);return i<rpData.length?rpData[i]:null}
+function ptTxt(i){const p=RA.P[i];if(!p)return'--';const t=tempAt(p.sec);return ts(p.sec)+' · '+p.spd.toFixed(1)+' km/h'+(t!=null?' · '+t.toFixed(1)+'°C':'')}
+function dTxt(m){return m>=1000?(m/1000).toFixed(2)+' km':m.toFixed(0)+' m'}
+function segStat(a,b){const P=RA.P;let mx=0;for(let i=a;i<=b;i++)mx=Math.max(mx,P[i].spd);const d=RA.cum[b]-RA.cum[a],t=P[b].sec-P[a].sec;return{d,t,mx,avg:t>0?d/t*3.6:0}}
+function raLegend(){q('raLeg').innerHTML='<b>속도 km/h</b>'+SB.map(b=>'<span><i style="background:'+b[1]+'"></i>'+b[2]+'</span>').join('')+'<span><i class=legstop></i>정지</span><span><i class=legcur></i>재생 위치</span>'}
+function raInfo(){const P=RA.P;if(P.length<2)return;q('raCurT').textContent=ptTxt(RA.cur);q('raRngT').textContent=ts(P[RA.a].sec)+' ~ '+ts(P[RA.b].sec);
+ const s=segStat(RA.a,RA.b),bt=[0,0,0,0,0];let tot=0;for(let i=1;i<P.length;i++){const dt=Math.max(0,P[i].sec-P[i-1].sec);bt[sBin(P[i-1].spd)]+=dt;tot+=dt}
+ const lg=RA.stops.reduce((m,x)=>Math.max(m,x.dur),0);
+ let h='<div class=row><span>선택 구간 거리 · 시간</span><b>'+dTxt(s.d)+' · '+ts(s.t)+'</b></div><div class=row><span>구간 평균(정지 포함) / 최고</span><b>'+s.avg.toFixed(1)+' / '+s.mx.toFixed(1)+' km/h</b></div>';
+ h+='<div class=row><span>정지 횟수 · 최장</span><b>'+RA.stops.length+'회 · 최장 '+ts(lg)+'</b></div>';
+ if(RA.drop)h+='<div class=row><span>튀는 점 제외</span><b>'+RA.drop+'개</b></div>';
+ h+='<div class=label style="margin-top:8px">속도 구간별 시간 (전체 기록)</div>';
+ SB.forEach((b,i)=>{const pc=tot?bt[i]/tot*100:0;h+='<div class=bar><span><i class=sw style="background:'+b[1]+'"></i>'+b[2]+' km/h</span><div class=bt><i style="width:'+pc.toFixed(1)+'%;background:'+b[1]+'"></i></div><b>'+ts(bt[i])+'</b></div>'});
+ q('raSum').innerHTML=h}
+let raRaf=0,raRaf2=0;
+function raMove(){if(raRaf)return;raRaf=requestAnimationFrame(()=>{raRaf=0;if(RA.P.length<2)return;q('raCurT').textContent=ptTxt(RA.cur);raCursor();raGraph()})}
+function raRedraw(){if(raRaf2)return;raRaf2=requestAnimationFrame(()=>{raRaf2=0;if(RA.P.length<2)return;if(mapOn())drawMap();else drawCanvas();raInfo();raGraph()})}
+function raCursor(){const p=RA.P[RA.cur];if(mapOn()){if(!LM.map)return;if(!p){if(LM.cur){LM.cur.remove();LM.cur=null}return}const a=[p.lat,p.lon];
+ if(!LM.cur)LM.cur=L.marker(a,{icon:L.divIcon({className:'mk',html:'<div class=cur></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:900,interactive:false}).addTo(LM.map);else LM.cur.setLatLng(a)}else drawCanvas()}
+function raPlayToggle(){if(RA.P.length<2)return;if(RA.play){raStopPlay();return}if(RA.cur>=RA.b||RA.cur<RA.a)RA.cur=RA.a;q('raPlay').textContent='일시정지';
+ RA.play=setInterval(()=>{if(RA.cur>=RA.b){raStopPlay();return}RA.cur++;q('raCur').value=RA.cur;raMove()},120)}
+function raStopPlay(){if(RA.play)clearInterval(RA.play);RA.play=null;const b=q('raPlay');if(b)b.textContent='재생'}
+function raFull(){const n=RA.P.length-1;if(n<1)return;RA.a=0;RA.b=n;RA.czoom=false;q('raA').value=0;q('raB').value=n;if(mapOn()&&LM.map)LM.map.fitBounds(RA.P.map(p=>[p.lat,p.lon]),{padding:[28,28],maxZoom:19});raRedraw()}
+function raZoom(){if(RA.P.length<2)return;const S=RA.P.slice(RA.a,RA.b+1);if(mapOn()&&LM.map){LM.map.fitBounds(S.map(p=>[p.lat,p.lon]),{padding:[28,28],maxZoom:19})}else{RA.czoom=true;drawCanvas()}}
+function raNear(lat,lon){let bi=0,bd=1e18;RA.P.forEach((p,i)=>{const d=(p.lat-lat)**2+((p.lon-lon)*Math.cos(lat*Math.PI/180))**2;if(d<bd){bd=d;bi=i}});return bi}
+function raPick(ll){const i=raNear(ll.lat,ll.lng),p=RA.P[i];RA.cur=i;q('raCur').value=i;raStopPlay();raMove();
+ L.popup({autoPan:false}).setLatLng([p.lat,p.lon]).setContent('경과 '+ptTxt(i)).openOn(LM.map)}
+function raChartPick(e){const g=RA.gx;if(!g||RA.P.length<2)return;const r=q('raChart').getBoundingClientRect(),s=(e.clientX-r.left-g.L0)/(g.R0-g.L0)*g.T;let bi=0,bd=1e18;RA.P.forEach((p,i)=>{const d=Math.abs(p.sec-s);if(d<bd){bd=d;bi=i}});RA.cur=bi;q('raCur').value=bi;raStopPlay();raMove()}
+function raGraph(){const c=q('raChart');if(!c||!c.clientWidth)return;const P=RA.P,x=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;x.scale(d,d);x.clearRect(0,0,w,h);if(P.length<2)return;
+ const T=Math.max(1,P[P.length-1].sec),mx=Math.max(5,...P.map(p=>p.spd))*1.1,L0=36,R0=w-38,top=10,bot=h-18,X=s=>L0+s/T*(R0-L0),Y=v=>bot-v/mx*(bot-top);RA.gx={L0,R0,T};
+ x.strokeStyle='#24445e';x.lineWidth=1;for(let i=0;i<=4;i++){const yy=top+i*(bot-top)/4;x.beginPath();x.moveTo(L0,yy);x.lineTo(R0,yy);x.stroke()}
+ x.font='10px Arial';x.fillStyle='#9fb3c7';x.fillText(mx.toFixed(0),4,top+8);x.fillText('km/h',4,top+20);x.fillText('0',4,bot);x.fillText('0:00',L0,h-4);x.textAlign='right';x.fillText(ts(T),R0,h-4);x.textAlign='left';
+ const si=(rp&&rp.si)||10,tv=[];rpData.forEach((v,i)=>{if(v!=null&&i*si<=T)tv.push([i*si,v])});
+ if(tv.length>1){const vs=tv.map(a=>a[1]),t0=Math.min(...vs)-1,t1=Math.max(...vs)+1,YT=v=>bot-(v-t0)/(t1-t0)*(bot-top);x.strokeStyle='#ff8a3d';x.lineWidth=1.5;x.setLineDash([4,3]);x.beginPath();tv.forEach((a,i)=>i?x.lineTo(X(a[0]),YT(a[1])):x.moveTo(X(a[0]),YT(a[1])));x.stroke();x.setLineDash([]);x.fillStyle='#ff8a3d';x.fillText(t1.toFixed(0)+'°',R0+4,top+8);x.fillText(t0.toFixed(0)+'°',R0+4,bot)}
+ x.lineWidth=2;for(let i=1;i<P.length;i++){x.strokeStyle=RA.opt.color?SB[sBin(P[i-1].spd)][1]:'#41d9ff';x.beginPath();x.moveTo(X(P[i-1].sec),Y(P[i-1].spd));x.lineTo(X(P[i].sec),Y(P[i].spd));x.stroke()}
+ x.fillStyle='#8a96a3';RA.stops.forEach(s=>{const x1=X(P[s.i].sec),x2=X(P[s.j].sec);x.fillRect(x1,bot+2,Math.max(2,x2-x1),4)});
+ x.fillStyle='rgba(2,8,13,.62)';const xa=X(P[RA.a].sec),xb=X(P[RA.b].sec);if(xa>L0)x.fillRect(L0,top,xa-L0,bot-top);if(xb<R0)x.fillRect(xb,top,R0-xb,bot-top);
+ const xc=X(P[RA.cur].sec);x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(xc,top);x.lineTo(xc,bot);x.stroke()}
+function raArrowStep(){const tot=RA.cum[RA.cum.length-1]||0;return Math.max(ARROW_M,tot/60)}
+function drawCanvas(){const c=q('route'),x=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;x.scale(d,d);x.clearRect(0,0,w,h);x.fillStyle='#9fb3c7';x.font='12px Arial';
+ const P=RA.P;if(P.length<2){x.fillText(P.length?'위치 1개 기록됨':(tr.info?'기록된 경로 없음 (GPS FIX 상태에서 RSTART)':'경로 불러오기를 누르세요'),12,24);return}
+ const F=RA.czoom?P.slice(RA.a,RA.b+1):P;let la=F.map(a=>a.lat),lo=F.map(a=>a.lon),a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo),cl=Math.cos((a0+a1)/2*Math.PI/180),sx=(o1-o0)*cl||1e-6,sy=(a1-a0)||1e-6,k=Math.min((w-30)/sx,(h-30)/sy),ox=(w-sx*k)/2,oy=(h-sy*k)/2;
+ const X=v=>ox+(v-o0)*cl*k,Y=v=>h-oy-(v-a0)*k,full=RA.a===0&&RA.b===P.length-1;
+ x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=6;x.lineCap='round';x.lineJoin='round';x.beginPath();P.forEach((a,i)=>i?x.lineTo(X(a.lon),Y(a.lat)):x.moveTo(X(a.lon),Y(a.lat)));x.stroke();
+ for(let i=1;i<P.length;i++){const inr=full||(i>RA.a&&i<=RA.b);x.globalAlpha=inr?1:.22;x.lineWidth=inr?3.5:2;x.strokeStyle=RA.opt.color?SB[sBin(P[i-1].spd)][1]:'#41d9ff';x.beginPath();x.moveTo(X(P[i-1].lon),Y(P[i-1].lat));x.lineTo(X(P[i].lon),Y(P[i].lat));x.stroke()}x.globalAlpha=1;
+ if(RA.opt.arrows){const st=raArrowStep();let nx=st;for(let i=1;i<P.length;i++){if(RA.cum[i]<nx)continue;nx=RA.cum[i]+st;const u=X(P[i].lon),v=Y(P[i].lat),an=Math.atan2(v-Y(P[i-1].lat),u-X(P[i-1].lon));if(!isFinite(an))continue;x.save();x.translate(u,v);x.rotate(an);x.fillStyle='#fff';x.strokeStyle='#07111d';x.lineWidth=1;x.beginPath();x.moveTo(6,0);x.lineTo(-5,-4.5);x.lineTo(-5,4.5);x.closePath();x.fill();x.stroke();x.restore()}}
+ if(RA.opt.stops)RA.stops.forEach((s,n)=>{const u=X(P[s.i].lon),v=Y(P[s.i].lat);x.fillStyle='#6b7785';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(u,v,8,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.font='bold 10px Arial';x.textAlign='center';x.fillText(String(n+1),u,v+3.5);x.textAlign='left'});
+ const mk=(a,c,s)=>{if(!a)return;x.fillStyle=c;const u=X(a[1]),v=Y(a[0]);x.beginPath();if(s==='c')x.arc(u,v,6,0,7);else if(s==='s')x.rect(u-6,v-6,12,12);else if(s==='t'){x.moveTo(u,v-8);x.lineTo(u+7,v+6);x.lineTo(u-7,v+6)}else{x.moveTo(u,v-8);x.lineTo(u+7,v);x.lineTo(u,v+8);x.lineTo(u-7,v)}x.fill()};
+ mk([P[0].lat,P[0].lon],'#45e19f','c');mk([P[P.length-1].lat,P[P.length-1].lon],'#ff6270','s');mk(tr.info&&tr.info.ms,'#ffd23f','t');mk(tr.info&&tr.info.mt,'#ff8a3d','d');
+ const p=P[RA.cur];if(p){const u=X(p.lon),v=Y(p.lat);x.fillStyle='#fff';x.strokeStyle='#07111d';x.lineWidth=4;x.beginPath();x.arc(u,v,8,0,7);x.stroke();x.fill()}
+ const m=sy*111320;x.fillStyle='#9fb3c7';x.font='12px Arial';x.fillText('남북 약 '+dTxt(m)+(RA.czoom?' · 선택 구간 확대':''),8,h-8)}
+function raBind(){const c=q('raCur'),a=q('raA'),b=q('raB'),n=()=>Math.max(0,RA.P.length-1);
+ c.addEventListener('input',()=>{RA.cur=+c.value;raStopPlay();raMove()});
+ a.addEventListener('input',()=>{RA.a=Math.min(+a.value,Math.max(0,RA.b-1));a.value=RA.a;if(RA.cur<RA.a){RA.cur=RA.a;c.value=RA.a}raRedraw()});
+ b.addEventListener('input',()=>{RA.b=Math.max(+b.value,Math.min(n(),RA.a+1));b.value=RA.b;if(RA.cur>RA.b){RA.cur=RA.b;c.value=RA.b}raRedraw()});
+ q('raPlay').addEventListener('click',raPlayToggle);
+ const ch=q('raChart');let down=false;ch.addEventListener('pointerdown',e=>{down=true;raChartPick(e)});ch.addEventListener('pointermove',e=>{if(down)raChartPick(e)});['pointerup','pointercancel','pointerleave'].forEach(k=>ch.addEventListener(k,()=>{down=false}));
+ [['oCol','color'],['oStop','stops'],['oArr','arrows'],['oFlt','filter']].forEach(([id,k])=>{const e=q(id);e.checked=!!RA.opt[k];e.addEventListener('change',()=>{RA.opt[k]=e.checked;try{localStorage.setItem('summitRA',JSON.stringify(RA.opt))}catch(x){}if(k==='filter')drawRoute();else raRedraw()})});
+ raLegend()}
+mapState();loadLeaflet();raBind();
 </script></body></html>
